@@ -68,47 +68,96 @@ export default function Profile() {
               Profile Photo
             </h2>
 
-            <div className="flex flex-col sm:flex-row gap-8 items-start">
+            <div className="flex flex-col gap-6">
               {/* Photo Preview */}
-              <div className="flex flex-col items-center">
-                <div className="w-32 h-32 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-4xl mb-4 overflow-hidden">
-                  {profilePhoto ? (
-                    <img
-                      src={profilePhoto}
-                      alt="Profile"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    "J"
+              <div className="flex flex-col sm:flex-row gap-8 items-start">
+                <div className="flex flex-col items-center">
+                  <div className="w-32 h-32 rounded-2xl flex items-center justify-center text-white font-bold text-4xl mb-4 overflow-hidden border-4 border-primary/20">
+                    {profilePhoto ? (
+                      <img
+                        src={profilePhoto}
+                        alt="Profile"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                        J
+                      </div>
+                    )}
+                  </div>
+                  {isEditing && (
+                    <label className="cursor-pointer">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handlePhotoUpload}
+                        className="hidden"
+                      />
+                      <div className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-full hover:shadow-lg transition-all">
+                        <Upload className="w-4 h-4" />
+                        <span className="text-sm font-medium">Upload Photo</span>
+                      </div>
+                    </label>
                   )}
                 </div>
-                {isEditing && (
-                  <label className="cursor-pointer">
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handlePhotoUpload}
-                      className="hidden"
-                    />
-                    <div className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-full hover:shadow-lg transition-all">
-                      <Upload className="w-4 h-4" />
-                      <span className="text-sm font-medium">Change Photo</span>
-                    </div>
-                  </label>
-                )}
+
+                {/* Info */}
+                <div className="flex-1">
+                  <p className="text-foreground/60 mb-4">
+                    {isEditing
+                      ? "Upload a custom photo or choose from preset avatars below"
+                      : "Your profile photo"}
+                  </p>
+                  <p className="text-sm text-foreground/50">
+                    Supported formats: JPG, PNG (Max 5MB)
+                  </p>
+                </div>
               </div>
 
-              {/* Info */}
-              <div className="flex-1">
-                <p className="text-foreground/60 mb-4">
-                  {isEditing
-                    ? "Click 'Change Photo' to upload a new profile picture"
-                    : "Your profile photo"}
-                </p>
-                <p className="text-sm text-foreground/50">
-                  Supported formats: JPG, PNG (Max 5MB)
-                </p>
-              </div>
+              {/* Avatar Selector */}
+              {isEditing && (
+                <div className="border-t border-border pt-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-lg font-semibold text-foreground">
+                      Choose an Avatar
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => setShowAvatarSelector(!showAvatarSelector)}
+                      className="flex items-center gap-2 px-3 py-1 text-sm bg-muted text-foreground rounded-full hover:bg-muted/80 transition-all"
+                    >
+                      <Shuffle className="w-4 h-4" />
+                      {showAvatarSelector ? "Hide" : "Show"}
+                    </button>
+                  </div>
+
+                  {showAvatarSelector && (
+                    <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3">
+                      {avatarSeeds.map((seed) => {
+                        const avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${seed}`;
+                        return (
+                          <button
+                            key={seed}
+                            type="button"
+                            onClick={() => setProfilePhoto(avatarUrl)}
+                            className={`relative w-16 h-16 rounded-xl overflow-hidden border-3 transition-all hover:scale-110 ${
+                              profilePhoto === avatarUrl
+                                ? "border-primary shadow-lg"
+                                : "border-border hover:border-primary/50"
+                            }`}
+                          >
+                            <img
+                              src={avatarUrl}
+                              alt={`Avatar ${seed}`}
+                              className="w-full h-full object-cover"
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 
