@@ -1,6 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { ArrowLeft, Upload, Mail, Phone, MapPin, User } from "lucide-react";
+import { ArrowLeft, Upload, Mail, Phone, MapPin, User, Shuffle } from "lucide-react";
+
+const avatarSeeds = [
+  "Felix", "Luna", "Marco", "Nova", "Phoenix", "Sage", "Storm", "Vex",
+  "Bailey", "Cleo", "Dash", "Echo", "Falcon", "Glow", "Hunter", "Iris",
+  "Jazz", "Kaya", "Leo", "Maya", "Onyx", "Parker", "Quest", "River",
+  "Sky", "Teal", "Urban", "Vibe", "Wave", "Xero", "Yara", "Ziggy"
+];
 
 export default function Profile() {
   const navigate = useNavigate();
@@ -14,6 +21,7 @@ export default function Profile() {
   const [state, setState] = useState("");
   const [zipCode, setZipCode] = useState("");
   const [isEditing, setIsEditing] = useState(false);
+  const [showAvatarSelector, setShowAvatarSelector] = useState(false);
 
   const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
