@@ -124,8 +124,8 @@ export default function Report() {
                       x2="0"
                       y2="1"
                     >
-                      <stop offset="0%" stopColor="#B620E0" />
-                      <stop offset="100%" stopColor="#E52E71" />
+                      <stop offset="0%" stopColor="#39FF14" />
+                      <stop offset="100%" stopColor="#FF006E" />
                     </linearGradient>
                   </defs>
                 </Bar>
