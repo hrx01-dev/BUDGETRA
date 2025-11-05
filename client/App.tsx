@@ -17,6 +17,8 @@ import Signup from "./pages/Signup";
 
 const queryClient = new QueryClient();
 
+let root: ReturnType<typeof createRoot> | null = null;
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -43,5 +45,8 @@ function App() {
 
 const rootContainer = document.getElementById("root");
 if (rootContainer) {
-  createRoot(rootContainer).render(<App />);
+  if (!root) {
+    root = createRoot(rootContainer);
+  }
+  root.render(<App />);
 }
