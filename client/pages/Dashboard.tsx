@@ -21,9 +21,12 @@ export default function Dashboard() {
             <h1 className="text-3xl font-bold text-foreground">Hey Jayam 👋</h1>
             <p className="text-foreground/60">Let's manage your budget today!</p>
           </div>
-          <div className="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center text-white font-bold text-xl hidden sm:flex">
+          <button
+            onClick={() => navigate("/profile")}
+            className="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center text-white font-bold text-xl hidden sm:flex hover:shadow-lg transition-all duration-300 hover:scale-105"
+          >
             J
-          </div>
+          </button>
         </div>
       </div>
 
