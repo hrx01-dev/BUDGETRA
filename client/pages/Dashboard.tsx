@@ -136,6 +136,14 @@ export default function Dashboard() {
                 >
                   <span>���</span> View Report
                 </button>
+
+                {/* View Profile */}
+                <button
+                  onClick={() => navigate("/profile")}
+                  className="w-full py-3 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-full hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2"
+                >
+                  <span>👤</span> My Profile
+                </button>
               </div>
             </div>
 
