@@ -39,4 +39,9 @@ const App = () => (
   </QueryClientProvider>
 );
 
-createRoot(document.getElementById("root")!).render(<App />);
+const rootContainer = document.getElementById("root");
+if (rootContainer && !rootContainer._reactRootContainer) {
+  createRoot(rootContainer).render(<App />);
+}
+
+export default App;
