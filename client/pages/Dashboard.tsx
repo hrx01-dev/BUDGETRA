@@ -1,6 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Lightbulb } from "lucide-react";
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recharts";
+import {
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  Legend,
+  Tooltip,
+} from "recharts";
 
 const spendingData = [
   { name: "Food", value: 450, color: "#FF5757" },
@@ -19,7 +26,9 @@ export default function Dashboard() {
         <div className="max-w-6xl mx-auto flex justify-between items-center">
           <div>
             <h1 className="text-3xl font-bold text-foreground">Hey Jayam 👋</h1>
-            <p className="text-foreground/60">Let's manage your budget today!</p>
+            <p className="text-foreground/60">
+              Let's manage your budget today!
+            </p>
           </div>
           <button
             onClick={() => navigate("/profile")}

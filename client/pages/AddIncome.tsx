@@ -27,7 +27,8 @@ export default function AddIncome() {
     navigate("/dashboard");
   };
 
-  const totalIncome = parseFloat(personalIncome || 0) + parseFloat(spouseIncome || 0);
+  const totalIncome =
+    parseFloat(personalIncome || 0) + parseFloat(spouseIncome || 0);
 
   return (
     <div className="min-h-screen bg-background pb-20">
@@ -226,12 +227,14 @@ export default function AddIncome() {
               <div className="space-y-1">
                 {personalIncome && (
                   <p>
-                    Your Income: <span className="font-bold">${personalIncome}</span>
+                    Your Income:{" "}
+                    <span className="font-bold">${personalIncome}</span>
                   </p>
                 )}
                 {isMarried && spouseIncome && (
                   <p>
-                    Spouse Income: <span className="font-bold">${spouseIncome}</span>
+                    Spouse Income:{" "}
+                    <span className="font-bold">${spouseIncome}</span>
                   </p>
                 )}
                 {totalIncome > 0 && (
@@ -249,8 +252,7 @@ export default function AddIncome() {
             type="submit"
             className="w-full py-4 text-white font-semibold rounded-full text-lg hover:shadow-lg transition-all duration-300"
             style={{
-              background:
-                "linear-gradient(90deg, #1FD394 0%, #1FBFA3 100%)",
+              background: "linear-gradient(90deg, #1FD394 0%, #1FBFA3 100%)",
             }}
           >
             Add Income

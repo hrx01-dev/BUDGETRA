@@ -1,12 +1,48 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { ArrowLeft, Upload, Mail, Phone, MapPin, User, Shuffle } from "lucide-react";
+import {
+  ArrowLeft,
+  Upload,
+  Mail,
+  Phone,
+  MapPin,
+  User,
+  Shuffle,
+} from "lucide-react";
 
 const avatarSeeds = [
-  "Felix", "Luna", "Marco", "Nova", "Phoenix", "Sage", "Storm", "Vex",
-  "Bailey", "Cleo", "Dash", "Echo", "Falcon", "Glow", "Hunter", "Iris",
-  "Jazz", "Kaya", "Leo", "Maya", "Onyx", "Parker", "Quest", "River",
-  "Sky", "Teal", "Urban", "Vibe", "Wave", "Xero", "Yara", "Ziggy"
+  "Felix",
+  "Luna",
+  "Marco",
+  "Nova",
+  "Phoenix",
+  "Sage",
+  "Storm",
+  "Vex",
+  "Bailey",
+  "Cleo",
+  "Dash",
+  "Echo",
+  "Falcon",
+  "Glow",
+  "Hunter",
+  "Iris",
+  "Jazz",
+  "Kaya",
+  "Leo",
+  "Maya",
+  "Onyx",
+  "Parker",
+  "Quest",
+  "River",
+  "Sky",
+  "Teal",
+  "Urban",
+  "Vibe",
+  "Wave",
+  "Xero",
+  "Yara",
+  "Ziggy",
 ];
 
 export default function Profile() {
@@ -95,7 +131,9 @@ export default function Profile() {
                       />
                       <div className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-full hover:shadow-lg transition-all">
                         <Upload className="w-4 h-4" />
-                        <span className="text-sm font-medium">Upload Photo</span>
+                        <span className="text-sm font-medium">
+                          Upload Photo
+                        </span>
                       </div>
                     </label>
                   )}
