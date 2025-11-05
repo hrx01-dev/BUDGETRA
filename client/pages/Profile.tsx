@@ -117,45 +117,34 @@ export default function Profile() {
               {/* Avatar Selector */}
               {isEditing && (
                 <div className="border-t border-border pt-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-lg font-semibold text-foreground">
-                      Choose an Avatar
-                    </h3>
-                    <button
-                      type="button"
-                      onClick={() => setShowAvatarSelector(!showAvatarSelector)}
-                      className="flex items-center gap-2 px-3 py-1 text-sm bg-muted text-foreground rounded-full hover:bg-muted/80 transition-all"
-                    >
-                      <Shuffle className="w-4 h-4" />
-                      {showAvatarSelector ? "Hide" : "Show"}
-                    </button>
+                  <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
+                    <Shuffle className="w-5 h-5" />
+                    Choose an Avatar
+                  </h3>
+                  <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3">
+                    {avatarSeeds.map((seed) => {
+                      const avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${seed}`;
+                      return (
+                        <button
+                          key={seed}
+                          type="button"
+                          onClick={() => setProfilePhoto(avatarUrl)}
+                          className={`relative w-16 h-16 rounded-xl overflow-hidden border-3 transition-all hover:scale-110 cursor-pointer ${
+                            profilePhoto === avatarUrl
+                              ? "border-primary shadow-lg scale-110"
+                              : "border-border hover:border-primary/50"
+                          }`}
+                          title={seed}
+                        >
+                          <img
+                            src={avatarUrl}
+                            alt={`Avatar ${seed}`}
+                            className="w-full h-full object-cover bg-white"
+                          />
+                        </button>
+                      );
+                    })}
                   </div>
-
-                  {showAvatarSelector && (
-                    <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3">
-                      {avatarSeeds.map((seed) => {
-                        const avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${seed}`;
-                        return (
-                          <button
-                            key={seed}
-                            type="button"
-                            onClick={() => setProfilePhoto(avatarUrl)}
-                            className={`relative w-16 h-16 rounded-xl overflow-hidden border-3 transition-all hover:scale-110 ${
-                              profilePhoto === avatarUrl
-                                ? "border-primary shadow-lg"
-                                : "border-border hover:border-primary/50"
-                            }`}
-                          >
-                            <img
-                              src={avatarUrl}
-                              alt={`Avatar ${seed}`}
-                              className="w-full h-full object-cover"
-                            />
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
                 </div>
               )}
             </div>
