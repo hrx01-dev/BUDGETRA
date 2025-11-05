@@ -100,7 +100,22 @@ export default function Report() {
               Monthly Expenses
             </h3>
             <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={monthlyData}>
+              <BarChart
+                data={monthlyData}
+                margin={{ top: 20, right: 30, left: 0, bottom: 0 }}
+              >
+                <defs>
+                  <linearGradient
+                    id="neonGradient"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop offset="0%" stopColor="#39FF14" />
+                    <stop offset="100%" stopColor="#FF006E" />
+                  </linearGradient>
+                </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                 <XAxis dataKey="name" />
                 <YAxis />
@@ -113,22 +128,9 @@ export default function Report() {
                 />
                 <Bar
                   dataKey="value"
-                  fill="url(#colorGradient)"
+                  fill="url(#neonGradient)"
                   radius={[8, 8, 0, 0]}
-                >
-                  <defs>
-                    <linearGradient
-                      id="colorGradient"
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="1"
-                    >
-                      <stop offset="0%" stopColor="#39FF14" />
-                      <stop offset="100%" stopColor="#FF006E" />
-                    </linearGradient>
-                  </defs>
-                </Bar>
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
