@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 import { ArrowRight, Lightbulb } from "lucide-react";
 import {
   PieChart,
