@@ -107,6 +107,17 @@ export default {
             opacity: "0.8",
           },
         },
+        "click-pulse": {
+          "0%": {
+            transform: "scale(1)",
+          },
+          "50%": {
+            transform: "scale(0.95)",
+          },
+          "100%": {
+            transform: "scale(1)",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -114,6 +125,7 @@ export default {
         float: "float 3s ease-in-out infinite",
         "float-slow": "float-slow 4s ease-in-out infinite",
         "pulse-gentle": "pulse-gentle 2s ease-in-out infinite",
+        "click-pulse": "click-pulse 0.4s ease-out",
       },
     },
   },
