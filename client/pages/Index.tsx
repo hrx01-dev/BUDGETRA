@@ -6,11 +6,35 @@ export default function Index() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-blue-50 flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden">
-      {/* Floating decorative images */}
-      <div className="absolute top-20 left-10 w-32 h-32 rounded-3xl border-4 border-primary/20 bg-gradient-to-br from-primary/10 to-secondary/10 animate-float hidden md:block" />
-      <div className="absolute top-40 right-12 w-40 h-40 rounded-3xl border-4 border-secondary/20 bg-gradient-to-bl from-secondary/10 to-accent/10 animate-float-slow hidden md:block" />
-      <div className="absolute bottom-32 left-1/4 w-36 h-36 rounded-3xl border-4 border-accent/20 bg-gradient-to-tr from-accent/10 to-primary/10 animate-float" />
-      <div className="absolute bottom-16 right-1/4 w-40 h-40 rounded-3xl border-4 border-primary/20 bg-gradient-to-bl from-primary/10 to-secondary/10 animate-float-slow hidden md:block" />
+      {/* Floating decorative person images */}
+      <div className="absolute top-10 left-8 w-32 h-32 rounded-3xl border-4 border-white shadow-lg overflow-hidden animate-float hidden md:block">
+        <img
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop"
+          alt="Person 1"
+          className="w-full h-full object-cover"
+        />
+      </div>
+      <div className="absolute top-32 right-16 w-40 h-40 rounded-3xl border-4 border-white shadow-lg overflow-hidden animate-float-slow hidden md:block">
+        <img
+          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=250&h=250&fit=crop"
+          alt="Person 2"
+          className="w-full h-full object-cover"
+        />
+      </div>
+      <div className="absolute bottom-32 left-12 w-36 h-36 rounded-3xl border-4 border-white shadow-lg overflow-hidden animate-float hidden md:block">
+        <img
+          src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop"
+          alt="Person 3"
+          className="w-full h-full object-cover"
+        />
+      </div>
+      <div className="absolute bottom-20 right-8 w-40 h-40 rounded-3xl border-4 border-white shadow-lg overflow-hidden animate-float-slow hidden md:block">
+        <img
+          src="https://images.unsplash.com/photo-1517849845537-1d51a20414de?w=250&h=250&fit=crop"
+          alt="Person 4"
+          className="w-full h-full object-cover"
+        />
+      </div>
 
       {/* Main content */}
       <div className="relative z-10 text-center max-w-2xl">
