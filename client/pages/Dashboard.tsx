@@ -154,8 +154,10 @@ export default function Dashboard() {
 
                 {/* View Report */}
                 <button
-                  onClick={() => navigate("/report")}
-                  className="w-full py-3 bg-info text-white font-semibold rounded-full hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2"
+                  onClick={() => handleButtonClick("view-report", "/report")}
+                  className={`w-full py-3 bg-info text-white font-semibold rounded-full hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 ${
+                    clickedButton === "view-report" ? "animate-click-pulse" : ""
+                  }`}
                 >
                   <span>���</span> View Report
                 </button>
