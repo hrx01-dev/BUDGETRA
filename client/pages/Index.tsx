@@ -30,7 +30,7 @@ export default function Index() {
       </div>
       <div className="absolute bottom-20 right-8 w-40 h-40 rounded-3xl border-4 border-white shadow-lg overflow-hidden animate-float-slow hidden md:block">
         <img
-          src="https://images.unsplash.com/photo-1516321318423-f06f70f504de?w=250&h=250&fit=crop"
+          src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=250&h=250&fit=crop"
           alt="Student with laptop tracking expenses"
           className="w-full h-full object-cover"
         />
