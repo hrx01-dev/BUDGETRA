@@ -19,6 +19,15 @@ const spendingData = [
 
 export default function Dashboard() {
   const navigate = useNavigate();
+  const [clickedButton, setClickedButton] = useState<string | null>(null);
+
+  const handleButtonClick = (buttonName: string, route: string) => {
+    setClickedButton(buttonName);
+    setTimeout(() => {
+      setClickedButton(null);
+      navigate(route);
+    }, 400);
+  };
 
   return (
     <div className="min-h-screen bg-background pb-20">
