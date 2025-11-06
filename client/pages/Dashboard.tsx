@@ -144,8 +144,10 @@ export default function Dashboard() {
 
                 {/* Add Income */}
                 <button
-                  onClick={() => navigate("/add-income")}
-                  className="w-full py-3 bg-accent text-white font-semibold rounded-full hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2"
+                  onClick={() => handleButtonClick("add-income", "/add-income")}
+                  className={`w-full py-3 bg-accent text-white font-semibold rounded-full hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 ${
+                    clickedButton === "add-income" ? "animate-click-pulse" : ""
+                  }`}
                 >
                   <span>+</span> Add Income
                 </button>
