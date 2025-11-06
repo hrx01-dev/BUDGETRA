@@ -198,10 +198,10 @@ export default function Signup() {
             <input
               type="text"
               value={captchaInput}
-              onChange={(e) => setCaptchaInput(e.target.value.toUpperCase())}
+              onChange={(e) => setCaptchaInput(e.target.value)}
               placeholder="Enter the code above"
               maxLength={6}
-              className={`w-full px-4 py-3 border rounded-lg bg-input focus:outline-none focus:ring-2 focus:ring-primary/50 uppercase ${
+              className={`w-full px-4 py-3 border rounded-lg bg-input focus:outline-none focus:ring-2 focus:ring-primary/50 ${
                 errors.captcha ? "border-destructive" : "border-border"
               }`}
             />
