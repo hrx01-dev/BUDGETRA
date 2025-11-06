@@ -23,15 +23,15 @@ export default function Index() {
       </div>
       <div className="absolute bottom-32 left-12 w-36 h-36 rounded-3xl border-4 border-white shadow-lg overflow-hidden animate-float hidden md:block">
         <img
-          src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop"
-          alt="Person 3"
+          src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=200&h=200&fit=crop"
+          alt="Student managing budget"
           className="w-full h-full object-cover"
         />
       </div>
       <div className="absolute bottom-20 right-8 w-40 h-40 rounded-3xl border-4 border-white shadow-lg overflow-hidden animate-float-slow hidden md:block">
         <img
-          src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=250&h=250&fit=crop"
-          alt="Person 4"
+          src="https://images.unsplash.com/photo-1516321318423-f06f70f504de?w=250&h=250&fit=crop"
+          alt="Student with laptop tracking expenses"
           className="w-full h-full object-cover"
         />
       </div>
