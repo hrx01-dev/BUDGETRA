@@ -148,7 +148,9 @@ export default function Signup() {
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Re-enter your password"
                 className={`w-full px-4 py-3 pr-10 border rounded-lg bg-input focus:outline-none focus:ring-2 focus:ring-primary/50 ${
-                  errors.confirmPassword ? "border-destructive" : "border-border"
+                  errors.confirmPassword
+                    ? "border-destructive"
+                    : "border-border"
                 }`}
               />
               <button
