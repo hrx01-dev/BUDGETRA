@@ -164,8 +164,10 @@ export default function Dashboard() {
 
                 {/* View Profile */}
                 <button
-                  onClick={() => navigate("/profile")}
-                  className="w-full py-3 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-full hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2"
+                  onClick={() => handleButtonClick("profile", "/profile")}
+                  className={`w-full py-3 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-full hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 ${
+                    clickedButton === "profile" ? "animate-click-pulse" : ""
+                  }`}
                 >
                   <span>👤</span> My Profile
                 </button>
