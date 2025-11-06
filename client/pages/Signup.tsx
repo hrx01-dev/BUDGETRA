@@ -47,7 +47,7 @@ export default function Signup() {
 
     if (!captchaInput) {
       newErrors.captcha = "Please enter the CAPTCHA";
-    } else if (captchaInput.toUpperCase() !== captchaCode) {
+    } else if (captchaInput.toUpperCase() !== captchaCode.toUpperCase()) {
       newErrors.captcha = "CAPTCHA is incorrect";
     }
 
