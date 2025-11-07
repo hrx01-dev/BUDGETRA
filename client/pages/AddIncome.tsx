@@ -23,9 +23,6 @@ export default function AddIncome() {
     navigate("/dashboard");
   };
 
-  const totalIncome =
-    parseFloat(personalIncome || 0) + parseFloat(spouseIncome || 0);
-
   return (
     <div className="min-h-screen bg-background pb-20">
       {/* Header */}
