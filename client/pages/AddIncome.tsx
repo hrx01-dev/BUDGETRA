@@ -96,84 +96,17 @@ export default function AddIncome() {
             {/* Income Source */}
             <div>
               <label className="block text-sm font-semibold text-foreground mb-3">
-                📝 Source (e.g., Company Name)
+                📝 Source
               </label>
               <input
                 type="text"
                 value={incomeSource}
                 onChange={(e) => setIncomeSource(e.target.value)}
-                placeholder="Where does this income come from?"
+                placeholder="e.g., Company Name, School, Freelance Client"
                 className="w-full px-4 py-3 border border-border rounded-2xl bg-input focus:outline-none focus:ring-2 focus:ring-primary/50"
               />
             </div>
           </div>
-
-          {/* Spouse Income Section */}
-          {isMarried && (
-            <div className="bg-white rounded-2xl border border-border p-6 space-y-6">
-              <h2 className="text-xl font-semibold text-foreground">
-                Spouse/Partner Income
-              </h2>
-
-              {/* Spouse Income Amount */}
-              <div>
-                <label className="block text-sm font-semibold text-foreground mb-3">
-                  💵 Amount
-                </label>
-                <div className="relative">
-                  <span className="absolute left-4 top-3.5 text-2xl text-foreground/40">
-                    $
-                  </span>
-                  <input
-                    type="number"
-                    value={spouseIncome}
-                    onChange={(e) => setSpouseIncome(e.target.value)}
-                    placeholder="0.00"
-                    step="0.01"
-                    className="w-full pl-10 pr-4 py-3 border border-border rounded-2xl bg-input focus:outline-none focus:ring-2 focus:ring-primary/50 text-lg"
-                  />
-                </div>
-              </div>
-
-              {/* Spouse Income Type */}
-              <div>
-                <label className="block text-sm font-semibold text-foreground mb-3">
-                  🏷️ Income Type
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {incomeTypes.map((type) => (
-                    <button
-                      key={type.id}
-                      type="button"
-                      onClick={() => setSpouseIncomeType(type.id)}
-                      className={`p-3 rounded-lg transition-all text-center ${
-                        spouseIncomeType === type.id
-                          ? "bg-primary text-white"
-                          : "bg-muted text-foreground hover:bg-muted/80"
-                      }`}
-                    >
-                      <div className="text-xl mb-1">{type.icon}</div>
-                      <div className="text-xs font-medium">{type.name}</div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Spouse Income Source */}
-              <div>
-                <label className="block text-sm font-semibold text-foreground mb-3">
-                  📝 Source (e.g., Company Name)
-                </label>
-                <input
-                  type="text"
-                  value={spouseSource}
-                  onChange={(e) => setSpouseSource(e.target.value)}
-                  placeholder="Where does this income come from?"
-                  className="w-full px-4 py-3 border border-border rounded-2xl bg-input focus:outline-none focus:ring-2 focus:ring-primary/50"
-                />
-              </div>
-            </div>
-          )}
 
           {/* Frequency */}
           <div className="bg-white rounded-2xl border border-border p-6">
