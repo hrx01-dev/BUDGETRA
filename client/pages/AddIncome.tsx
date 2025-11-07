@@ -43,25 +43,10 @@ export default function AddIncome() {
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
         <form onSubmit={handleSubmit} className="space-y-8">
-          {/* Marital Status */}
-          <div className="bg-white rounded-2xl border border-border p-6">
-            <label className="flex items-center gap-4 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={isMarried}
-                onChange={(e) => setIsMarried(e.target.checked)}
-                className="w-5 h-5 rounded border-border accent-primary"
-              />
-              <span className="text-lg font-semibold text-foreground">
-                I'm married/have a spouse
-              </span>
-            </label>
-          </div>
-
-          {/* Personal Income Section */}
+          {/* Income Section */}
           <div className="bg-white rounded-2xl border border-border p-6 space-y-6">
             <h2 className="text-xl font-semibold text-foreground">
-              {isMarried ? "Your Income" : "Income"}
+              Income
             </h2>
 
             {/* Personal Income Amount */}
@@ -153,7 +138,7 @@ export default function AddIncome() {
               {/* Spouse Income Type */}
               <div>
                 <label className="block text-sm font-semibold text-foreground mb-3">
-                  🏷️ Income Type
+                  ����️ Income Type
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {incomeTypes.map((type) => (
