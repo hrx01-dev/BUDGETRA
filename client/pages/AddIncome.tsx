@@ -49,7 +49,7 @@ export default function AddIncome() {
               Income
             </h2>
 
-            {/* Personal Income Amount */}
+            {/* Income Amount */}
             <div>
               <label className="block text-sm font-semibold text-foreground mb-3">
                 💵 Amount
@@ -60,8 +60,8 @@ export default function AddIncome() {
                 </span>
                 <input
                   type="number"
-                  value={personalIncome}
-                  onChange={(e) => setPersonalIncome(e.target.value)}
+                  value={income}
+                  onChange={(e) => setIncome(e.target.value)}
                   placeholder="0.00"
                   step="0.01"
                   className="w-full pl-10 pr-4 py-3 border border-border rounded-2xl bg-input focus:outline-none focus:ring-2 focus:ring-primary/50 text-lg"
@@ -138,7 +138,7 @@ export default function AddIncome() {
               {/* Spouse Income Type */}
               <div>
                 <label className="block text-sm font-semibold text-foreground mb-3">
-                  ����️ Income Type
+                  🏷️ Income Type
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {incomeTypes.map((type) => (
