@@ -1,5 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { ShoppingCart } from "lucide-react";
+import { useState } from "react";
+import TypingAnimation from "../components/TypingAnimation";
 
 export default function Index() {
   const navigate = useNavigate();
