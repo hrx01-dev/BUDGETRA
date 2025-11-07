@@ -3,10 +3,10 @@ import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 
 const incomeTypes = [
-  { id: "salary", name: "Salary", icon: "💼" },
+  { id: "part-time", name: "Part-time Job", icon: "⏰" },
+  { id: "scholarship", name: "Scholarship", icon: "🎓" },
   { id: "freelance", name: "Freelance", icon: "🎨" },
-  { id: "part-time", name: "Part-time", icon: "⏰" },
-  { id: "investment", name: "Investment", icon: "📈" },
+  { id: "tutoring", name: "Tutoring", icon: "📚" },
   { id: "other", name: "Other", icon: "💰" },
 ];
 
