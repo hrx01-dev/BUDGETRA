@@ -61,10 +61,7 @@ export default function Index() {
         {/* Subtitle */}
         {startTaglineAnimation && (
           <p className="text-xl md:text-2xl text-foreground/70 mb-12 min-h-10">
-            <TypingAnimation
-              text="Small budget, big dreams ✨"
-              speed={50}
-            />
+            <TypingAnimation text="Small budget, big dreams ✨" speed={50} />
           </p>
         )}
 
