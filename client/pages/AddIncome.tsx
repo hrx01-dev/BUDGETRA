@@ -12,13 +12,9 @@ const incomeTypes = [
 
 export default function AddIncome() {
   const navigate = useNavigate();
-  const [isMarried, setIsMarried] = useState(false);
-  const [personalIncome, setPersonalIncome] = useState("");
-  const [incomeType, setIncomeType] = useState("salary");
+  const [income, setIncome] = useState("");
+  const [incomeType, setIncomeType] = useState("part-time");
   const [incomeSource, setIncomeSource] = useState("");
-  const [spouseIncome, setSpouseIncome] = useState("");
-  const [spouseIncomeType, setSpouseIncomeType] = useState("salary");
-  const [spouseSource, setSpouseSource] = useState("");
   const [frequency, setFrequency] = useState("monthly");
 
   const handleSubmit = (e: React.FormEvent) => {
