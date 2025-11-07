@@ -132,28 +132,14 @@ export default function AddIncome() {
           </div>
 
           {/* Summary */}
-          {(personalIncome || spouseIncome) && (
+          {income && (
             <div className="bg-gradient-to-r from-accent to-green-400 text-white rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Total Income Summary</h3>
+              <h3 className="font-semibold mb-2">Income Summary</h3>
               <div className="space-y-1">
-                {personalIncome && (
-                  <p>
-                    Your Income:{" "}
-                    <span className="font-bold">${personalIncome}</span>
-                  </p>
-                )}
-                {isMarried && spouseIncome && (
-                  <p>
-                    Spouse Income:{" "}
-                    <span className="font-bold">${spouseIncome}</span>
-                  </p>
-                )}
-                {totalIncome > 0 && (
-                  <p className="text-lg pt-2 border-t border-white/30">
-                    Total {frequency} Income:{" "}
-                    <span className="font-bold">${totalIncome}</span>
-                  </p>
-                )}
+                <p className="text-lg">
+                  {frequency.charAt(0).toUpperCase() + frequency.slice(1)} Income:{" "}
+                  <span className="font-bold">${income}</span>
+                </p>
               </div>
             </div>
           )}
