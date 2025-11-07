@@ -50,14 +50,23 @@ export default function Index() {
         </div>
 
         {/* Title */}
-        <h1 className="text-5xl md:text-6xl font-bold text-primary mb-4">
-          Budgetra
+        <h1 className="text-5xl md:text-6xl font-bold text-primary mb-4 min-h-20">
+          <TypingAnimation
+            text="Budgetra"
+            speed={80}
+            onComplete={() => setStartTaglineAnimation(true)}
+          />
         </h1>
 
         {/* Subtitle */}
-        <p className="text-xl md:text-2xl text-foreground/70 mb-12">
-          Small budget, big dreams ✨
-        </p>
+        {startTaglineAnimation && (
+          <p className="text-xl md:text-2xl text-foreground/70 mb-12 min-h-10">
+            <TypingAnimation
+              text="Small budget, big dreams ✨"
+              speed={50}
+            />
+          </p>
+        )}
 
         {/* CTA Button */}
         <button
