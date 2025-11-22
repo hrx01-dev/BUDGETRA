@@ -2,10 +2,18 @@ import { useNavigate } from "react-router-dom";
 import { ShoppingCart } from "lucide-react";
 import { useState } from "react";
 import TypingAnimation from "../components/TypingAnimation";
-
+import { signInAnonymously } from "firebase/auth";
+import { auth } from "../firebaseConfig";
 export default function Index() {
   const navigate = useNavigate();
   const [startTaglineAnimation, setStartTaglineAnimation] = useState(false);
+  const handleAnonymousLogin = async() => {
+    try {
+      await signInAnonymously(auth);
+      navigate("/dashboard");
+    } catch (error) {
+      alert("Anonymous login failed. Please try again.");
+    } };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-blue-50 flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden">
@@ -77,7 +85,7 @@ export default function Index() {
         <p className="text-foreground/60">
           Or{" "}
           <button
-            onClick={() => navigate("/dashboard")}
+            onClick={handleAnonymousLogin}
             className="text-primary font-semibold hover:underline"
           >
             continue as guest

@@ -1,6 +1,9 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
+import {collection, addDoc,serverTimestamp} from 'firebase/firestore'
+import {auth, db} from '../firebaseConfig'
+import { add } from "date-fns";
 
 const incomeTypes = [
   { id: "part-time", name: "Part-time Job", icon: "⏰" },
@@ -17,10 +20,30 @@ export default function AddIncome() {
   const [incomeSource, setIncomeSource] = useState("");
   const [frequency, setFrequency] = useState("monthly");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async(e: React.FormEvent) => {
     e.preventDefault();
+    const user = auth.currentUser;
+    if (!user) return alert("You must be logged in to add income.");
+    try {
+      await addDoc(collection(db, "expenses"), {
+        uid: user.uid,
+        type: "income",
+        amount: parseFloat(income),
+        
+        category:incomeType,
+        source: incomeSource,
+        frequency: frequency,
+        createdAt: serverTimestamp(),
+      });
+       alert("Income added successfully!"); 
+       navigate("/dashboard");
+    } catch (error) {
+      console.error("Error adding income: ", error);
+      alert("Failed to add income. Please try again.");
+    }
+
     // Simple demo - just navigate back
-    navigate("/dashboard");
+  
   };
 
   return (
@@ -56,7 +79,7 @@ export default function AddIncome() {
               </label>
               <div className="relative">
                 <span className="absolute left-4 top-3.5 text-2xl text-foreground/40">
-                  $
+                  ₹
                 </span>
                 <input
                   type="number"
@@ -132,13 +155,13 @@ export default function AddIncome() {
           </div>
 
           {/* Summary */}
-          {income && (
+          {income && ( 
             <div className="bg-gradient-to-r from-accent to-green-400 text-white rounded-2xl p-6">
               <h3 className="font-semibold mb-2">Income Summary</h3>
               <div className="space-y-1">
                 <p className="text-lg">
                   {frequency.charAt(0).toUpperCase() + frequency.slice(1)} Income:{" "}
-                  <span className="font-bold">${income}</span>
+                  <span className="font-bold">₹{income}</span>
                 </p>
               </div>
             </div>

@@ -1,5 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { useState,useEffect } from "react";
+import {collection , onSnapshot, query, where} from "firebase/firestore";
+import {auth,db} from "../firebaseConfig"
 import {
   BarChart,
   Bar,
@@ -14,23 +17,91 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-const monthlyData = [
-  { name: "Jul", value: 1200 },
-  { name: "Aug", value: 1350 },
-  { name: "Sep", value: 1000 },
-  { name: "Oct", value: 1400 },
-  { name: "Nov", value: 1300 },
-];
 
-const categoryData = [
-  { name: "Food", value: 450, color: "#FF5757" },
-  { name: "Travel", value: 200, color: "#B620E0" },
-  { name: "College", value: 600, color: "#4D96FF" },
-  { name: "Entertainment", value: 150, color: "#FFD166" },
-];
+
+
+
 
 export default function Report() {
   const navigate = useNavigate();
+  const [expenses, setExpenses] = useState<any[]>([]);
+  const [totalIncome,setTotalIncome]=useState(0);
+  const [totalExpenses,setTotalExpenses]=useState(0);
+  const [AvgDailySpend,setAvgDailySpend]=useState(0);
+  const [savingsProgress,setSavingsProgress]=useState(0);
+  const[monthlyData,setMonthlyData]=useState<any[]>([]);
+  const [categoryData,setCategoryData]=useState<any[]>([]);
+  useEffect(() => {
+    const user = auth.currentUser;
+    if (!user) return;
+    const q = query(
+      collection(db, "expenses"),
+      where("uid", "==", user.uid)
+    );
+    const unsubscribe = onSnapshot(q, (Snapshot) => {
+      const data = Snapshot.docs.map((doc) => doc.data());
+      setExpenses(data);
+      // Process data for charts and stats here
+    });
+    return () => unsubscribe();
+  }, []);
+  useEffect(() => {
+    if (expenses.length === 0) return;
+    const now=new Date();
+    const currentMonth=now.getMonth();
+    const currentYear=now.getFullYear();
+    const monthTx=expenses.filter((exp)=>{
+      const date = exp.createdAt  ?.toDate? exp.createdAt.toDate(): new Date(exp.createdAt);
+      return date.getMonth()===currentMonth && date.getFullYear()===currentYear;
+    });
+    let totalIncome=0;
+    let totalExpenses=0;
+    const categoryTotals: {[key:string]:number}= {};
+    monthTx.forEach((exp)=>{
+      const amt=Number(exp.amount);
+      const cat=exp.selectedCategory;
+      if(exp.type==="income"){
+        totalIncome+=amt;
+      }else if(exp.type==="expense"){
+        totalExpenses+=amt;
+        categoryTotals[cat]=(categoryTotals[cat]||0)+amt;
+      }
+    });
+    setTotalIncome(totalIncome);
+    setTotalExpenses(totalExpenses);
+    const daysInMonth=new Date(currentYear,currentMonth+1,0).getDate();
+    setAvgDailySpend(Math.round(totalExpenses/daysInMonth));
+     
+    const savingsAchieved=totalIncome - totalExpenses;
+    const percent= totalIncome > 0 ? (savingsAchieved / totalIncome) * 100 : 0;
+    setSavingsProgress(percent)
+    const catData=Object.keys(categoryTotals).map((key,index)=>({
+      name:key,
+      value:categoryTotals[key],
+      color: ["#FF6B6B", "#FFD93D", "#6BCB77", "#4D96FF", "#845EC2"][index % 5],
+      
+      
+    }));
+    setCategoryData(catData);
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    
+    
+    const monthlyTotals: Record<string, number> = {};
+    expenses.forEach((exp) => {
+      if (exp.type === "expense" && exp.createdAt?.toDate) {
+        const date = exp.createdAt.toDate();
+        const key =months[date.getMonth()] ;
+        monthlyTotals[key] = (monthlyTotals[key] || 0) + Number(exp.amount);
+      }
+    });
+    const monthData = months.map((m) => ({
+      name: m,
+      expenses: monthlyTotals[m] || 0,
+    }));
+    setMonthlyData(monthData);
+  }, [expenses]);
+  
+
 
   return (
     <div className="min-h-screen bg-background pb-20">
@@ -65,7 +136,7 @@ export default function Report() {
                 Total Expenses
               </p>
             </div>
-            <h2 className="text-4xl font-bold text-foreground mb-1">$1400</h2>
+            <h2 className="text-4xl font-bold text-foreground mb-1">₹{totalExpenses}</h2>
             <p className="text-xs text-foreground/60">This month</p>
           </div>
 
@@ -77,7 +148,7 @@ export default function Report() {
                 Avg. Daily Spend
               </p>
             </div>
-            <h2 className="text-4xl font-bold text-foreground mb-1">$47</h2>
+            <h2 className="text-4xl font-bold text-foreground mb-1">₹{AvgDailySpend}</h2>
             <p className="text-xs text-foreground/60">Per day</p>
           </div>
 
@@ -87,8 +158,8 @@ export default function Report() {
               <span className="text-2xl">🎯</span>
               <p className="text-sm font-medium opacity-90">Savings Progress</p>
             </div>
-            <h2 className="text-4xl font-bold mb-1">96%</h2>
-            <p className="text-sm opacity-80">$2400 / $2500</p>
+            <h2 className="text-4xl font-bold mb-1">{savingsProgress.toFixed(2)}%</h2>
+            <p className="text-sm opacity-80">₹{(totalIncome-totalExpenses)}/₹{totalIncome}</p>
           </div>
         </div>
 
@@ -121,7 +192,7 @@ export default function Report() {
                   }}
                 />
                 <Bar
-                  dataKey="value"
+                  dataKey="expenses"
                   fill="url(#neonGradient)"
                   radius={[8, 8, 0, 0]}
                 />
@@ -137,17 +208,17 @@ export default function Report() {
             <ResponsiveContainer width="100%" height={300}>
               <PieChart>
                 <Pie
-                  data={categoryData}
+                  data={categoryData} 
                   cx="50%"
                   cy="50%"
                   paddingAngle={2}
                   dataKey="value"
                   label={({ name, percent }) =>
-                    `${name} ${(percent * 100).toFixed(0)}%`
+                    `${name} ${Math.round(percent * 100).toFixed(0)}%`
                   }
                 >
                   {categoryData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
+                    <Cell key={index} fill={entry.color} />
                   ))}
                 </Pie>
                 <Tooltip />

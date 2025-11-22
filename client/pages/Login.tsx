@@ -1,17 +1,53 @@
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ShoppingCart, Mail, Lock } from "lucide-react";
-
+import { sign } from "crypto";
+import { signInWithEmailAndPassword,onAuthStateChanged } from "firebase/auth";
+import { auth } from "../firebaseConfig";
+import { signInAnonymously } from "firebase/auth";
 export default function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [checkingAuth, setCheckingAuth] = useState(true);
 
-  const handleLogin = (e: React.FormEvent) => {
+  // Check if user is already logged in
+  useEffect(() => {
+    const unsubscribe =
+  onAuthStateChanged(auth, (user) => {
+      if (user) {
+        navigate("/dashboard");
+      } else {
+        setCheckingAuth(false);
+      }});
+    return () => unsubscribe();
+  }, [navigate]);
+  const handleLogin = async(e: React.FormEvent) => {
     e.preventDefault();
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
     // Simple demo - just navigate to dashboard
-    navigate("/dashboard");
+      navigate("/dashboard");
+  } catch (error) {
+      alert("Login failed. Please check your credentials.");
+    }
   };
+  const handleAnonymousLogin = async() => {
+    try {
+      await signInAnonymously(auth);
+      navigate("/dashboard");
+    } catch (error) {
+      alert("Anonymous login failed. Please try again.");
+    }
+  };
+
+  if (checkingAuth) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-foreground/60">Checking authentication...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-blue-50 flex flex-col items-center justify-center px-4 py-12">
@@ -90,7 +126,7 @@ export default function Login() {
           <div className="text-center">
             <button
               type="button"
-              onClick={() => navigate("/dashboard")}
+              onClick={handleAnonymousLogin}
               className="text-primary font-medium hover:underline text-sm"
             >
               Continue as Guest →
@@ -100,7 +136,7 @@ export default function Login() {
 
         {/* Footer */}
         <p className="text-center text-foreground/60 text-sm mt-8">
-          Made with ❤️ for students
+          Made with ❤️ for students by JS
         </p>
       </div>
     </div>

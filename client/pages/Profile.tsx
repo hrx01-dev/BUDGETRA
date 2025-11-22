@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   Upload,
@@ -8,49 +8,25 @@ import {
   MapPin,
   User,
   Shuffle,
+  Save,
 } from "lucide-react";
+import {auth,db} from "../firebaseConfig" ;
+import {doc, getDoc,setDoc,updateDoc} from "firebase/firestore" ;
+import { updatePassword,updateEmail,linkWithCredential,EmailAuthCredential } from "firebase/auth";
+import { EmailAuthProvider } from "firebase/auth/web-extension";
 
-const avatarSeeds = [
-  "Felix",
-  "Luna",
-  "Marco",
-  "Nova",
-  "Phoenix",
-  "Sage",
-  "Storm",
-  "Vex",
-  "Bailey",
-  "Cleo",
-  "Dash",
-  "Echo",
-  "Falcon",
-  "Glow",
-  "Hunter",
-  "Iris",
-  "Jazz",
-  "Kaya",
-  "Leo",
-  "Maya",
-  "Onyx",
-  "Parker",
-  "Quest",
-  "River",
-  "Sky",
-  "Teal",
-  "Urban",
-  "Vibe",
-  "Wave",
-  "Xero",
-  "Yara",
-  "Ziggy",
-];
+
+
+
+
 
 export default function Profile() {
   const navigate = useNavigate();
   const [profilePhoto, setProfilePhoto] = useState<string | null>(null);
-  const [firstName, setFirstName] = useState("Jayam");
-  const [lastName, setLastName] = useState("Srivastava");
-  const [email, setEmail] = useState("jayam@university.edu");
+  const [username, setUsername] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("xyz@university.edu");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
   const [city, setCity] = useState("");
@@ -58,24 +34,175 @@ export default function Profile() {
   const [zipCode, setZipCode] = useState("");
   const [isEditing, setIsEditing] = useState(false);
   const [showAvatarSelector, setShowAvatarSelector] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [avatarSeed, setAvatarSeed] = useState("");
+  const [newpassword, setnewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
+  
+  const avatarSeeds = [
+  "Felix",
+  "Luna",
+  "Marco",
+  "Nova",
+  "Phoenix",
+  "Sage",
+  "Storm",
+  "Vex"
+  
+];
 
-  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setProfilePhoto(reader.result as string);
+  
+    const fetchProfile = async () => {
+      const user = auth.currentUser;
+      if (!user) return; 
+      
+      const docRef = doc(db, "users", user.uid);
+      const docSnap = await getDoc(docRef);
+      
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+        
+        setUsername(data.username|| "");
+        setFirstName(data.firstName || "");
+        setLastName(data.lastName || "");
+        setEmail(data.email ||user.email || "");
+        setPhone(data.phone || "");
+        setAddress(data.address || "");
+        setCity(data.city || "");
+        setState(data.state || "");
+        setZipCode(data.zipCode || "");
+        setProfilePhoto(data.profilePhoto || `https://api.dicebear.com/7.x/avataaars/svg?seed=${data.avatarSeed || avatarSeeds[0]}`);
+        setAvatarSeed(data.avatarSeed || avatarSeeds[0]);
+          
+              
+        } else {
+          const newProfile={
+            username:"",
+            firstName:"",
+            lastName:"",
+            email:user.email || "",
+            phone:"",
+            address:"",
+            city:"",
+            state:"",
+            zipCode:"",
+            password:"",
+            avatarSeed:avatarSeeds[0],
+            createdAt:new Date()
+          };
+          await setDoc(docRef,newProfile);
+          setAvatarSeed(newProfile.avatarSeed);
+          setEmail(newProfile.email);
+          setProfilePhoto(`https://api.dicebear.com/7.x/avataaars/svg?seed=${newProfile.avatarSeed}`);
+
+
+        }  
+        
+          
+        
+          
+        
+         setLoading(false);
+   
       };
-      reader.readAsDataURL(file);
-    }
-  };
+    useEffect(() => {
+      fetchProfile();
+  }, []); 
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async(e:any) => {
+    
     e.preventDefault();
+    const user = auth.currentUser;
+    if (!user) return;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    alert("Please enter a valid email address.");
+    return;
+  }
+    if (newpassword !== confirmPassword) {
+      alert("New Password and Confirm Password do not match.");
+      return;
+    }
+    try {
+    if (user.isAnonymous) {
+      if (!email || !newpassword) {
+      alert("Anonymous users cannot update profile information.Enter email and password to upgrade your account.");
+      return;
+    }
+    try {
+      const credential = EmailAuthProvider.credential(email, newpassword);
+      await linkWithCredential(user, credential);
+      setSuccessMessage("Account upgraded successfully!");
+      setTimeout(() => setSuccessMessage(""), 3000);
+    } catch (error) {
+      
+      alert("Failed to upgrade account. Please try again.");
+      return;
+    }
+    }else {
+    try {
+      if (email !== user.email) {
+        await updateEmail(user, email);
+      }
+      if (newpassword) {
+        await updatePassword(user, newpassword);
+      }
+    } catch (error) {
+      alert("Error updating authentication details: " + (error as Error).message);
+      return;
+    } 
+  }
+
+    
+    const docRef = doc(db, "users", user.uid);
+    const updatedData = {
+      
+      username,
+      firstName,
+      lastName,
+      email,
+      phone,
+      address,
+      city,
+      state,
+      zipCode,
+      
+      avatarSeed
+    }; 
+    await updateDoc(docRef, updatedData);
+
+    setProfilePhoto(`https://api.dicebear.com/7.x/avataaars/svg?seed=${avatarSeed}`);
+    
     setIsEditing(false);
+    setnewPassword("");
+    setConfirmPassword("");
+    setSuccessMessage("Profile updated successfully!");
+    setTimeout(() => setSuccessMessage(""), 3000);
+  }
+   catch (error) {
+    alert("Error saving profile: " + (error as Error).message);
+  }
+    
+    
     // In a real app, this would save to a backend
   };
-
+  const handleCancel = async () => {
+    // reload last-saved values and close edit mode
+   fetchProfile();
+    setnewPassword("");
+    setConfirmPassword("");
+    
+    setIsEditing(false);
+  };
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mb-4"></div>
+        <p className="text-foreground/60 mt-4">Loading Profile...</p>
+      </div>
+    );
+  }
   return (
     <div className="min-h-screen bg-background pb-20">
       {/* Header */}
@@ -95,9 +222,17 @@ export default function Profile() {
           </div>
         </div>
       </div>
-
+      {successMessage && (
+        <div className="max-w-4xl mx-auto mt-6 px-4 sm:px-6">
+          <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">{successMessage}
+            
+            
+          </div>
+        </div>
+      )}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
-        <form onSubmit={handleSave} className="space-y-8">
+        <form onSubmit={handleSave}
+       className="space-y-8">
           {/* Profile Photo Section */}
           <div className="bg-white rounded-2xl border border-border p-8">
             <h2 className="text-xl font-semibold text-foreground mb-6">
@@ -117,47 +252,26 @@ export default function Profile() {
                       />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-                        J
+                        {(firstName.charAt(0) || "U") }
                       </div>
                     )}
                   </div>
-                  {isEditing && (
-                    <label className="cursor-pointer">
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={handlePhotoUpload}
-                        className="hidden"
-                      />
-                      <div className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-full hover:shadow-lg transition-all">
-                        <Upload className="w-4 h-4" />
-                        <span className="text-sm font-medium">
-                          Upload Photo
-                        </span>
-                      </div>
-                    </label>
-                  )}
-                </div>
+                </div>  
 
                 {/* Info */}
-                <div className="flex-1">
-                  <p className="text-foreground/60 mb-4">
-                    {isEditing
-                      ? "Upload a custom photo or choose from preset avatars below"
-                      : "Your profile photo"}
-                  </p>
-                  <p className="text-sm text-foreground/50">
-                    Supported formats: JPG, PNG (Max 5MB)
-                  </p>
-                </div>
-              </div>
+            <div className="flex-1">
+              <p className="text-sm text-foreground/70 mb-2">
+                A Tangy AVATAR is a fun and unique way to represent yourself online!
+              </p>
+            </div>  
+          </div>
 
               {/* Avatar Selector */}
               {isEditing && (
                 <div className="border-t border-border pt-6">
                   <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-                    <Shuffle className="w-5 h-5" />
-                    Choose an Avatar
+                    
+                    
                   </h3>
                   <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3">
                     {avatarSeeds.map((seed) => {
@@ -166,17 +280,19 @@ export default function Profile() {
                         <button
                           key={seed}
                           type="button"
-                          onClick={() => setProfilePhoto(avatarUrl)}
-                          className={`relative w-16 h-16 rounded-xl overflow-hidden border-3 transition-all hover:scale-110 cursor-pointer ${
-                            profilePhoto === avatarUrl
-                              ? "border-primary shadow-lg scale-110"
-                              : "border-border hover:border-primary/50"
-                          }`}
-                          title={seed}
-                        >
+                          onClick={() =>{ setProfilePhoto(avatarUrl); setAvatarSeed(seed);}}
+                          className="relative w-16 h-16 rounded-xl overflow-hidden border-3 transition-all hover:scale-110 cursor-pointer "
+                          >
+                            
+                              
+                              
+                        
+                      
+                          
+                        
                           <img
                             src={avatarUrl}
-                            alt={`Avatar ${seed}`}
+                            alt={seed}
                             className="w-full h-full object-cover bg-white"
                           />
                         </button>
@@ -184,9 +300,11 @@ export default function Profile() {
                     })}
                   </div>
                 </div>
+                
               )}
             </div>
-          </div>
+          </div>  
+          
 
           {/* Personal Information */}
           <div className="bg-white rounded-2xl border border-border p-8">
@@ -195,6 +313,21 @@ export default function Profile() {
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {/* Username */}
+              <div>
+                <label className="block text-sm font-semibold text-foreground mb-3">
+                  <User className="w-4 h-4 inline mr-2" />
+                  USERNAME
+                </label>
+                <input
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  disabled={!isEditing}
+                  className="w-full px-4 py-3 border border-border rounded-xl bg-input focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50"
+                />
+              </div>
+              
               {/* First Name */}
               <div>
                 <label className="block text-sm font-semibold text-foreground mb-3">
@@ -226,6 +359,36 @@ export default function Profile() {
               </div>
             </div>
           </div>
+          <div className="bg-white rounded-2xl border border-border p-8">
+            <h2 className="text-xl font-semibold text-foreground mb-6">
+              Set Password
+            </h2>
+            <div className= "space-y-6">
+              <div>
+                <label className="block text-sm font-semibold text-foreground mb-3">
+                  New Password </label>
+                <input
+                  type="password"
+                  value={newpassword}
+                  onChange={(e) => setnewPassword(e.target.value)}
+                  disabled={!isEditing}
+                  className="w-full px-4 py-3 border border-border rounded-xl bg-input focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-foreground mb-3">
+                  Confirm Password </label>
+                <input
+                  type="password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  disabled={!isEditing}
+                  className="w-full px-4 py-3 border border-border rounded-xl bg-input focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50"
+                />
+              </div>
+            </div>
+          </div>
+
 
           {/* Contact Information */}
           <div className="bg-white rounded-2xl border border-border p-8">
@@ -260,7 +423,7 @@ export default function Profile() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   disabled={!isEditing}
-                  placeholder="+1 (555) 000-0000"
+                  placeholder="+91 (555) 000-0000"
                   className="w-full px-4 py-3 border border-border rounded-xl bg-input focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50"
                 />
               </div>
@@ -301,7 +464,7 @@ export default function Profile() {
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     disabled={!isEditing}
-                    placeholder="New York"
+                    placeholder="New Delhi"
                     className="w-full px-4 py-3 border border-border rounded-xl bg-input focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50"
                   />
                 </div>
@@ -348,25 +511,51 @@ export default function Profile() {
                 Edit Profile
               </button>
             ) : (
-              <>
+              <div className="flex flex-1 gap-4">
                 <button
                   type="submit"
+                  
                   className="flex-1 py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-full text-lg hover:shadow-lg transition-all duration-300"
                 >
                   Save Changes
                 </button>
                 <button
                   type="button"
-                  onClick={() => setIsEditing(false)}
+                  onClick ={handleCancel}
                   className="flex-1 py-4 bg-muted text-foreground font-semibold rounded-full text-lg hover:bg-muted/80 transition-all duration-300"
                 >
                   Cancel
                 </button>
-              </>
+              </div>
             )}
           </div>
         </form>
       </div>
+    </div>
+  );
+}
+
+function InputField({
+  label,
+  icon,
+  value,
+  setter,
+  disabled,
+  placeholder = "",
+}: any) {
+  return (
+    <div>
+      <label className="block text-sm font-semibold mb-3">
+        {icon}
+        {label}
+      </label>
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => setter(e.target.value)}
+        disabled={disabled}
+        placeholder={placeholder}
+        className="w-full px-4 py-3 border rounded-xl bg-input focus:ring-2 focus:ring-primary/50 disabled:opacity-50"/>
     </div>
   );
 }

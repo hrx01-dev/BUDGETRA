@@ -1,6 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
+import { db,auth} from "../firebaseConfig";
+import { addDoc,collection } from "firebase/firestore";
+import { se } from "date-fns/locale";
+import { serverTimestamp } from "firebase/firestore";
 
 const categories = [
   { id: "food", name: "Food", icon: "🍔" },
@@ -15,13 +19,37 @@ export default function AddExpense() {
   const navigate = useNavigate();
   const [amount, setAmount] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("food");
-  const [date, setDate] = useState("02-11-2025");
+  const [date, setDate] = useState("");
   const [note, setNote] = useState("");
+  
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!amount || !date || !selectedCategory) {
+      alert("Please fill in all required fields.");
+      return;
+    } 
+    try {
+      addDoc(collection(db, "expenses"), {
+        uid: auth.currentUser?.uid,
+        type: "expense",selectedCategory,
+        amount: Number(amount),
+        date,
+        note,
+        createdAt: serverTimestamp(),
+      });
+      setAmount("");
+      setSelectedCategory("food");
+      setDate("");
+      setNote("");
+      alert("Expense added successfully!");
+    
     // Simple demo - just navigate back
-    navigate("/dashboard");
+      navigate("/dashboard");
+  } catch (error) {
+      console.error("Error adding expense: ", error);
+      alert("Failed to add expense. Please try again.");
+    }
   };
 
   return (
@@ -51,7 +79,7 @@ export default function AddExpense() {
             </label>
             <div className="relative">
               <span className="absolute left-4 top-3.5 text-2xl text-foreground/40">
-                $
+                ₹
               </span>
               <input
                 type="number"

@@ -1,17 +1,21 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { ShoppingCart, Eye, EyeOff } from "lucide-react";
-
+import { ShoppingCart, Eye, EyeOff, User } from "lucide-react";
+import { createUserWithEmailAndPassword,updateProfile } from "firebase/auth";
+import { auth } from "../firebaseConfig";
+import { set } from "date-fns";
 export default function Signup() {
   const navigate = useNavigate();
-  const [username, setUsername] = useState("");
+  const [Username, setUsername] = useState("");
+  const [Email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState(""); 
   const [captchaInput, setCaptchaInput] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState("");
   // Generate random CAPTCHA (uppercase only)
   const generateCaptcha = () => {
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -27,10 +31,15 @@ export default function Signup() {
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
 
-    if (!username.trim()) {
+    if (!Username.trim()) {
       newErrors.username = "Username is required";
-    } else if (username.length < 3) {
+    } else if (Username.length < 3) {
       newErrors.username = "Username must be at least 3 characters";
+    }
+    if (!Email.trim()) {
+      newErrors.email = "EMAIL is required";
+    } else if (Email.length < 5||Email.length>50) {
+      newErrors.email = "EMAIL must be at least 5 characters";
     }
 
     if (!password) {
@@ -55,11 +64,32 @@ export default function Signup() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSignup = (e: React.FormEvent) => {
+  const handleSignup = async(e: React.FormEvent) => {
     e.preventDefault();
+    setErrors({});
+    setSuccess("");
+    setLoading(true);
     if (validateForm()) {
+      try{
+        const userCredential = await createUserWithEmailAndPassword(
+          auth,
+          Email,
+          password
+        );
+        const user = userCredential.user;
+        await updateProfile(user, { displayName: Username } );
+        setSuccess("Signup successful! Redirecting to dashboard...");
+        navigate("/dashboard");
+      } catch (error:any) {
+        setErrors({ general: error.message });
+      } finally {
+        setLoading(false);
+      }
+
       // Signup successful - navigate to dashboard
-      navigate("/dashboard");
+      
+    }else {
+      setLoading(false);
     }
   };
 
@@ -88,11 +118,11 @@ export default function Signup() {
           {/* Username */}
           <div>
             <label className="block text-sm font-medium text-foreground mb-2">
-              Username
+              Choose Username
             </label>
             <input
               type="text"
-              value={username}
+              value={Username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Choose a username"
               className={`w-full px-4 py-3 border rounded-lg bg-input focus:outline-none focus:ring-2 focus:ring-primary/50 ${
@@ -101,6 +131,24 @@ export default function Signup() {
             />
             {errors.username && (
               <p className="text-sm text-destructive mt-1">{errors.username}</p>
+            )}
+          </div>
+          {/* Email */}
+          <div>
+            <label className="block text-sm font-medium text-foreground mb-2">
+              Email Address
+            </label>
+            <input
+              type="email"
+              value={Email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="enter your email"
+              className={`w-full px-4 py-3 border rounded-lg bg-input focus:outline-none focus:ring-2 focus:ring-primary/50 ${
+                errors.email ? "border-destructive" : "border-border"
+              }`}
+            />
+            {errors.email && (
+              <p className="text-sm text-destructive mt-1">{errors.email}</p>
             )}
           </div>
 
@@ -237,7 +285,7 @@ export default function Signup() {
 
         {/* Footer */}
         <p className="text-center text-foreground/60 text-sm mt-8">
-          Made with ❤️ for students
+          Made with ❤️ for students by JS
         </p>
       </div>
     </div>
